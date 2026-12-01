@@ -71,7 +71,10 @@ void Publisher::shutdown()
   is_shutdown_ = true;
   advertise_timer_.stop();
   publisher_.reset();
+  if ( !is_advertised_ )
+    return;
   is_advertised_ = false;
+  emit advertisedChanged();
 }
 
 void Publisher::onRos2Initialized()
@@ -102,6 +105,7 @@ void Publisher::advertise()
     advertise_timer_.stop();
     is_advertised_ = true;
     emit advertised();
+    emit advertisedChanged();
     if ( topic_ != topic() )
       emit topicChanged();
   } catch ( BabelFishException &ex ) {

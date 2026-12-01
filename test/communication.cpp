@@ -142,8 +142,10 @@ TEST( Communication, publisherTypeChangeOnSameTopic )
   ASSERT_NE( pose_pub, nullptr );
   // Depending on the RMW, the topic is blocked by the publisher with the other type.
   ASSERT_NO_THROW( waitFor( 200ms ) );
+  QSignalSpy advertised_changed_spy( int_pub.get(), &qml6_ros2_plugin::Publisher::advertisedChanged );
   int_pub->shutdown();
   EXPECT_FALSE( int_pub->isAdvertised() );
+  EXPECT_EQ( advertised_changed_spy.count(), 1 );
   EXPECT_FALSE( int_pub->publish( { { "data", 42 } } ) );
   ASSERT_TRUE( waitFor( [&]() { return pose_pub->isAdvertised(); } ) );
 

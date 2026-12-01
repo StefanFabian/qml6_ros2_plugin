@@ -28,7 +28,7 @@ class Publisher : public QObjectRos2
   Q_PROPERTY( QoSWrapper qos READ qos )
   //! Whether or not this publisher has advertised its existence on its topic.
   //! Reasons for not being advertised include ROS not being initialized yet. (readonly)
-  Q_PROPERTY( bool isAdvertised READ isAdvertised NOTIFY advertised )
+  Q_PROPERTY( bool isAdvertised READ isAdvertised NOTIFY advertisedChanged )
 public:
   Publisher( QString topic, QString type, const QoSWrapper &qos );
 
@@ -71,6 +71,9 @@ signals:
    * Since this is only fired once, you should check if the Publisher is already advertised using the isAdvertised property.
    */
   void advertised();
+
+  //! Fired whenever isAdvertised changes, e.g., when advertised or after shutdown.
+  void advertisedChanged();
 
   //! Fired if the topic changed after creating the publisher.
   void topicChanged();
