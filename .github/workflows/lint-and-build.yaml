@@ -48,6 +48,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: src/qml6_ros2_plugin
+      # Built from source since the ros_babel_fish binary packages are dropped from rolling binaries whenever their build fails.
+      # Which often happens for unrelated reasons like the runner running out of disk space.
+      - uses: actions/checkout@v4
+        with:
+          repository: LOEWE-emergenCITY/ros_babel_fish
+          ref: ${{ matrix.setup.rosdistro }}
+          path: src/ros_babel_fish
       - name: rosdep
         run: |
           rosdep update --rosdistro ${{ matrix.setup.rosdistro }} --include-eol-distros
@@ -55,7 +62,7 @@ jobs:
       - name: build
         run: |
           source /opt/ros/${{ matrix.setup.rosdistro }}/setup.bash
-          colcon build
+          colcon build --packages-up-to qml6_ros2_plugin
       - name: test
         run: |
           source /opt/ros/${{ matrix.setup.rosdistro }}/setup.bash
