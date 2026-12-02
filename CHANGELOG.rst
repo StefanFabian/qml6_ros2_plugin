@@ -2,6 +2,23 @@
 Changelog for package qml6_ros2_plugin
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add publisher shutdown and retry to enable message type changes. (`#64 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/64>`_)
+  * Fix crash when advertising new publisher on same topic with differing type.
+  * Update isAdvertised when shutdown clears publisher.
+* [Backport jazzy] Added action and service server. (`#63 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/63>`_)
+  * Added action and service server.
+* [Backport jazzy] Added API to query Node Graph (`#60 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/60>`_)
+  * Added API to query Node Graph (`#59 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/59>`_)
+  * Added node graph api to query the graph (publishers, subscriptions, ...).
+  * Updated xmllint command to fix dropped http support.
+  * Improved test robustness.
+  E.g. if action server is to quick to accept and already executes and for zenoh rclcpp shutdowns for clean exits.
+  * Added test QtQml.Models dependency.
+* Added getResource method to AmentIndex. (`#56 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/56>`_) (`#57 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/57>`_)
+* Contributors: Stefan Fabian
+
 1.26.41 (2026-04-18)
 --------------------
 * [Backport jazzy] Subscription: Only reset message when topic or messageType is changed. (`#54 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/54>`_)
