@@ -9,13 +9,24 @@ jobs:
   backport:
     name: Backport
     runs-on: ubuntu-latest
-    if: github.event.pull_request.merged == true
+    if: >
+      github.event.pull_request.merged == true
+      && (github.event.action == 'closed' || startsWith(github.event.label.name, 'backport '))
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           token: ${{ secrets.BACKPORT_PAT }}
+      - name: Get target branch of added label
+        id: label
+        if: github.event.action == 'labeled'
+        env:
+          LABEL: ${{ github.event.label.name }}
+        run: echo "branch=${LABEL#backport }" >> "$GITHUB_OUTPUT"
       - name: Create backport pull request
         uses: korthout/backport-action@v4.3.0
         with:
           github_token: '${{ secrets.BACKPORT_PAT }}'
+          # On merge: all backport labels. On label added: only that label's branch.
+          label_pattern: ${{ github.event.action == 'closed' && '^backport ([^ ]+)$' || '' }}
+          target_branches: ${{ steps.label.outputs.branch }}
