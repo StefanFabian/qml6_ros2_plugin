@@ -2,6 +2,27 @@
 Changelog for package qml6_ros2_plugin
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add publisher shutdown and retry to enable message type changes. (`#64 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/64>`_)
+  * Fix crash when advertising new publisher on same topic with differing type.
+  * Update isAdvertised when shutdown clears publisher.
+* Workaround for events executor bug.
+  Events executor ignores the passed context and uses the global default which may be uninitialized.
+* Updated AmentIndex with new rclcpp API.
+* Added action and service server. (`#62 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/62>`_)
+  * Added action and service server.
+* Improved test robustness.
+  E.g. if action server is to quick to accept and already executes and for zenoh rclcpp shutdowns for clean exits.
+* Added API to query Node Graph (`#59 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/59>`_)
+  * Added node graph api to query the graph (publishers, subscriptions, ...).
+  * Updated xmllint command to fix dropped http support.
+* Updated ros_babel_fish interface usage to fix deprecation warnings.
+* Added getResource method to AmentIndex. (`#56 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/56>`_)
+* Updated image_transport constructor call to support rolling changes.
+* Added support for rosidl::Buffer arrays in tests.
+* Contributors: Stefan Fabian
+
 4.26.42 (2026-04-18)
 --------------------
 * Subscription: Only reset message when topic or messageType is changed. (`#53 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/53>`_)
