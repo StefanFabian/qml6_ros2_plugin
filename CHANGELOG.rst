@@ -2,8 +2,8 @@
 Changelog for package qml6_ros2_plugin
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.26.120 (2026-12-02)
+---------------------
 * Add publisher shutdown and retry to enable message type changes. (`#64 <https://github.com/StefanFabian/qml6_ros2_plugin/issues/64>`_)
   * Fix crash when advertising new publisher on same topic with differing type.
   * Update isAdvertised when shutdown clears publisher.
